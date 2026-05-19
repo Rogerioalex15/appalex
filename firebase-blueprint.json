@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "User profile for both trainers and students",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["trainer", "student"] },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "trainerId": { "type": "string", "description": "For students, the ID of their assigned trainer" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "workouts": {
+      "title": "Workout",
+      "description": "Training plan assigned to a student",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "studentId": { "type": "string" },
+        "trainerId": { "type": "string" },
+        "exercises": { 
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "sets": { "type": "number" },
+              "reps": { "type": "string" },
+              "rest": { "type": "string" },
+              "videoUrl": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "progress": {
+      "title": "Progress Log",
+      "description": "Daily progress for a student (weight, water, mood)",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string" },
+        "weight": { "type": "number" },
+        "waterLiters": { "type": "number" },
+        "photos": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "posts": {
+      "title": "Social Post",
+      "description": "Community feed post",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "likes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "users",
+      "description": "Public and private user profiles"
+    },
+    "workouts/{workoutId}": {
+      "schema": "workouts",
+      "description": "Individual workout plans"
+    },
+    "progress/{logId}": {
+      "schema": "progress",
+      "description": "Daily metrics tracked by students"
+    },
+    "posts/{postId}": {
+      "schema": "posts",
+      "description": "Social feed content"
+    }
+  }
+}

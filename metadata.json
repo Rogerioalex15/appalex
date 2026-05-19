@@ -1,0 +1,6 @@
+{
+  "name": "PowerFit Personal",
+  "description": "Premium fitness platform for Personal Trainers and Students with AI-powered workout plans, social feed, and progress tracking.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
